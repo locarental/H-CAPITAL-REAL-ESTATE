@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="H Capital Real Estate – L'immobilier de prestige à Casablanca. Villas, appartements, bureaux et terrains premium."/>
+  <title>H Capital Real Estate – Casablanca</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <!-- LOGO -->
+    <a href="#" class="nav-logo">
+      <img src="logo.png" alt="H Capital Real Estate" class="nav-logo__img"/>
+    </a>
+
+    <!-- BURGER -->
+    <button class="nav-burger" id="burgerBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- LINKS -->
+    <nav class="nav-links" id="navLinks">
+      <a href="#hero">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Accueil
+      </a>
+      <a href="#listings">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/></svg>
+        Propriétés
+      </a>
+      <a href="#buy">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Acheter
+      </a>
+      <a href="#sell">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Vendre
+      </a>
+      <a href="#agents">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        Agents
+      </a>
+      <a href="#contact">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Contact
+      </a>
+      <a href="https://wa.me/212661615671?text=Bonjour%2C%20je%20souhaite%20lister%20une%20propri%C3%A9t%C3%A9." target="_blank" class="nav-list-btn">
+        Lister un Bien
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img
+      src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=1800&auto=format&fit=crop&q=85"
+      alt="Villa de luxe Casablanca"
+      class="hero-bg__img"
+      fetchpriority="high"
+    />
+    <div class="hero-bg__overlay"></div>
+  </div>
+
+  <div class="hero-content">
+    <h1 class="hero-title">Trouvez Votre<br/><span class="hero-title__gold">Propriété de Rêve</span><br/>Aujourd'hui</h1>
+  </div>
+
+  <!-- SEARCH BAR -->
+  <div class="search-wrap">
+    <div class="search-box" id="searchBox">
+      <!-- Location -->
+      <div class="search-field search-field--location">
+        <label class="search-label">Quartier</label>
+        <div class="search-input-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <input
+            type="text"
+            id="locationInput"
+            class="search-input"
+            placeholder="Rechercher Ville, Quartier…"
+            autocomplete="off"
+          />
+          <ul class="loc-dropdown" id="locDropdown"></ul>
+        </div>
+      </div>
+
+      <div class="search-sep"></div>
+
+      <!-- Type -->
+      <div class="search-field">
+        <label class="search-label">Type de Bien</label>
+        <div class="search-input-wrap">
+          <select id="typeSelect" class="search-select">
+            <option value="">Sélectionner Type</option>
+            <option value="appartement">Appartement</option>
+            <option value="villa">Villa</option>
+            <option value="bureau">Bureau</option>
+            <option value="terrain">Terrain</option>
+          </select>
+          <svg class="select-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+
+      <div class="search-sep"></div>
+
+      <!-- Price -->
+      <div class="search-field">
+        <label class="search-label">Fourchette de Prix</label>
+        <div class="search-input-wrap">
+          <select id="priceSelect" class="search-select">
+            <option value="">500 000 – 10 000 000 DH+</option>
+            <option value="1500000">Jusqu'à 1 500 000 DH</option>
+            <option value="3000000">Jusqu'à 3 000 000 DH</option>
+            <option value="6000000">Jusqu'à 6 000 000 DH</option>
+            <option value="10000000">Jusqu'à 10 000 000 DH</option>
+            <option value="99999999">10 000 000 DH+</option>
+          </select>
+          <svg class="select-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <button class="search-btn" id="searchBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Rechercher
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FEATURED LISTINGS ========== -->
+<section class="section" id="listings">
+  <div class="container">
+    <h2 class="section-title">Biens Vedettes</h2>
+
+    <div class="filter-pills" id="filterPills">
+      <button class="pill active" data-filter="all">Tous</button>
+      <button class="pill" data-filter="appartement">Appartements</button>
+      <button class="pill" data-filter="villa">Villas</button>
+      <button class="pill" data-filter="bureau">Bureaux</button>
+      <button class="pill" data-filter="terrain">Terrains</button>
+    </div>
+
+    <div class="listings-grid" id="listingsGrid">
+      <!-- Injected by JS -->
+    </div>
+
+    <div class="listings-empty" id="listingsEmpty">
+      <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <p>Aucun bien ne correspond à votre recherche.</p>
+      <button class="btn-outline" id="resetBtn">Réinitialiser</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BROWSE BY TYPE ========== -->
+<section class="section section--white" id="types">
+  <div class="container">
+    <h2 class="section-title">Parcourir par Type de Bien</h2>
+    <div class="types-row">
+
+      <div class="type-card" data-type="appartement">
+        <div class="type-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <rect x="2" y="3" width="20" height="18" rx="1"/>
+            <line x1="8" y1="3" x2="8" y2="21"/>
+            <line x1="2" y1="9" x2="22" y2="9"/>
+            <line x1="2" y1="15" x2="22" y2="15"/>
+          </svg>
+        </div>
+        <p class="type-name">Appartements</p>
+      </div>
+
+      <div class="type-card" data-type="villa">
+        <div class="type-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <p class="type-name">Villas</p>
+      </div>
+
+      <div class="type-card" data-type="bureau">
+        <div class="type-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <rect x="1" y="3" width="15" height="18" rx="1"/>
+            <path d="M16 8h4l3 3v10h-7V8z"/>
+            <line x1="5" y1="8" x2="10" y2="8"/>
+            <line x1="5" y1="12" x2="10" y2="12"/>
+            <line x1="5" y1="16" x2="10" y2="16"/>
+          </svg>
+        </div>
+        <p class="type-name">Bureaux</p>
+      </div>
+
+      <div class="type-card" data-type="terrain">
+        <div class="type-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+            <line x1="8" y1="2" x2="8" y2="18"/>
+            <line x1="16" y1="6" x2="16" y2="22"/>
+          </svg>
+        </div>
+        <p class="type-name">Terrains</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== WHY CHOOSE US ========== -->
+<section class="section" id="why-us">
+  <div class="container">
+    <h2 class="section-title">Pourquoi Nous Choisir</h2>
+    <div class="why-row">
+
+      <div class="why-card">
+        <div class="why-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h3 class="why-title">Agents de Confiance</h3>
+        <p class="why-desc">Des experts certifiés à votre service, avec une connaissance approfondie du marché immobilier casablancais.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <h3 class="why-title">Annonces Vérifiées</h3>
+        <p class="why-desc">Chaque bien est rigoureusement contrôlé : titres fonciers, diagnostics et conformités légales garantis à 100%.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="5" width="20" height="14" rx="2"/>
+            <line x1="2" y1="10" x2="22" y2="10"/>
+          </svg>
+        </div>
+        <h3 class="why-title">Meilleurs Prix</h3>
+        <p class="why-desc">Notre réseau étendu nous permet de négocier les meilleures offres et de vous garantir les tarifs les plus compétitifs.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== TOP AGENTS ========== -->
+<section class="section section--white" id="agents">
+  <div class="container">
+    <h2 class="section-title">Nos Meilleurs Agents</h2>
+    <div class="agents-row">
+
+      <div class="agent-card">
+        <div class="agent-photo-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&h=300&auto=format&fit=crop&q=80"
+            alt="Hassan El Fassi"
+            class="agent-photo"
+          />
+        </div>
+        <h3 class="agent-name">Hassan El Fassi</h3>
+        <p class="agent-role">Directeur & Fondateur</p>
+        <a
+          href="https://wa.me/212661615671?text=Bonjour%2C%20je%20souhaite%20contacter%20Hassan%20El%20Fassi%20de%20H%20CAPITAL%20REAL%20ESTATE."
+          target="_blank"
+          class="agent-contact-btn"
+        >Contact</a>
+      </div>
+
+      <div class="agent-card">
+        <div class="agent-photo-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&h=300&auto=format&fit=crop&q=80"
+            alt="Salma Benali"
+            class="agent-photo"
+          />
+        </div>
+        <h3 class="agent-name">Salma Benali</h3>
+        <p class="agent-role">Conseillère Résidentielle</p>
+        <a
+          href="https://wa.me/212661615671?text=Bonjour%2C%20je%20souhaite%20contacter%20Salma%20Benali%20de%20H%20CAPITAL%20REAL%20ESTATE."
+          target="_blank"
+          class="agent-contact-btn"
+        >Contact</a>
+      </div>
+
+      <div class="agent-card">
+        <div class="agent-photo-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&auto=format&fit=crop&q=80"
+            alt="Youssef Alaoui"
+            class="agent-photo"
+          />
+        </div>
+        <h3 class="agent-name">Youssef Alaoui</h3>
+        <p class="agent-role">Expert Investissement</p>
+        <a
+          href="https://wa.me/212661615671?text=Bonjour%2C%20je%20souhaite%20contacter%20Youssef%20Alaoui%20de%20H%20CAPITAL%20REAL%20ESTATE."
+          target="_blank"
+          class="agent-contact-btn"
+        >Contact</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT & MAP ========== -->
+<section class="section" id="contact">
+  <div class="container">
+    <h2 class="section-title">Contactez-Nous</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3 class="contact-sub">Parlons de Votre Projet</h3>
+        <p class="contact-desc">Notre équipe est disponible 7j/7 pour répondre à toutes vos questions et vous accompagner dans votre projet immobilier.</p>
+        <ul class="contact-list">
+          <li>
+            <span class="ci-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.4 2 2 0 0 1 3.6 1.26h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.9a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+            </span>
+            <a href="tel:+212661615671">06 61 61 56 71</a>
+          </li>
+          <li>
+            <span class="ci-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <a href="mailto:contact@hcapitalrealestate.ma">contact@hcapitalrealestate.ma</a>
+          </li>
+          <li>
+            <span class="ci-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <span>Anfa, Casablanca – Maroc</span>
+          </li>
+          <li>
+            <span class="ci-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </span>
+            <a href="https://www.instagram.com/hassanapparttement/" target="_blank">@hassanapparttement</a>
+          </li>
+        </ul>
+      </div>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fName">Nom complet *</label>
+            <input type="text" id="fName" placeholder="Votre nom" required/>
+            <span class="ferr" id="fNameErr"></span>
+          </div>
+          <div class="form-group">
+            <label for="fEmail">Email *</label>
+            <input type="email" id="fEmail" placeholder="votre@email.com" required/>
+            <span class="ferr" id="fEmailErr"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="fPhone">Téléphone</label>
+          <input type="tel" id="fPhone" placeholder="+212 6XX XXX XXX"/>
+        </div>
+        <div class="form-group">
+          <label for="fMsg">Message *</label>
+          <textarea id="fMsg" rows="5" placeholder="Décrivez votre projet immobilier…" required></textarea>
+          <span class="ferr" id="fMsgErr"></span>
+        </div>
+        <button type="submit" class="form-submit">Envoyer le Message</button>
+        <p class="form-ok" id="formOk">✓ Message envoyé ! Nous vous répondrons sous 24h.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAP -->
+  <div class="map-container">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d26684.86348523387!2d-7.6494!3d33.5892!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda7d282000000001%3A0x7b2dc1cb2e4e1da2!2sAnfa%2C%20Casablanca%2020000%2C%20Maroc!5e0!3m2!1sfr!2sma!4v1700000000001"
+      width="100%" height="420" style="border:0;" allowfullscreen="" loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade" title="Casablanca Premium Zones">
+    </iframe>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer" id="sell">
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="logo.png" alt="H Capital Real Estate" class="footer-logo"/>
+          <p class="footer-tagline">Votre bien, notre priorité.<br/>L'excellence immobilière à Casablanca depuis 2012.</p>
+          <div class="footer-socials">
+            <a href="https://www.instagram.com/hassanapparttement/" target="_blank" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://wa.me/212661615671" target="_blank" aria-label="WhatsApp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.55 4.117 1.516 5.845L0 24l6.335-1.652A11.955 11.955 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.806 9.806 0 0 1-5.006-1.37l-.36-.213-3.733.978.996-3.637-.235-.375A9.817 9.817 0 0 1 2.182 12C2.182 6.571 6.571 2.182 12 2.182S21.818 6.571 21.818 12 17.429 21.818 12 21.818z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#hero">Accueil</a></li>
+            <li><a href="#listings">Propriétés</a></li>
+            <li><a href="#types">Types de Biens</a></li>
+            <li><a href="#agents">Nos Agents</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quartiers Premium</h4>
+          <ul>
+            <li><a href="#">Anfa</a></li>
+            <li><a href="#">Maarif</a></li>
+            <li><a href="#">Gauthier</a></li>
+            <li><a href="#">Bouskoura</a></li>
+            <li><a href="#">CIL</a></li>
+            <li><a href="#">Racine</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Légal</h4>
+          <ul>
+            <li><a href="#">Mentions légales</a></li>
+            <li><a href="#">Confidentialité</a></li>
+            <li><a href="#">CGU</a></li>
+          </ul>
+          <div class="footer-wa-cta">
+            <a href="https://wa.me/212661615671" target="_blank" class="footer-wa-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.55 4.117 1.516 5.845L0 24l6.335-1.652A11.955 11.955 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.806 9.806 0 0 1-5.006-1.37l-.36-.213-3.733.978.996-3.637-.235-.375A9.817 9.817 0 0 1 2.182 12C2.182 6.571 6.571 2.182 12 2.182S21.818 6.571 21.818 12 17.429 21.818 12 21.818z"/></svg>
+              WhatsApp Direct
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© <span id="yr"></span> H Capital Real Estate. Tous droits réservés. Casablanca, Maroc.</p>
+      <a href="https://www.instagram.com/hassanapparttement/" target="_blank" class="footer-ig">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        @hassanapparttement
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== FLOATING WHATSAPP ========== -->
+<a href="https://wa.me/212661615671?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9(e)%20par%20un%20bien%20immobilier%20via%20H%20Capital%20Real%20Estate." target="_blank" class="wa-float" aria-label="WhatsApp H Capital">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.55 4.117 1.516 5.845L0 24l6.335-1.652A11.955 11.955 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.806 9.806 0 0 1-5.006-1.37l-.36-.213-3.733.978.996-3.637-.235-.375A9.817 9.817 0 0 1 2.182 12C2.182 6.571 6.571 2.182 12 2.182S21.818 6.571 21.818 12 17.429 21.818 12 21.818z"/></svg>
+  <span class="wa-tooltip">Contactez-nous</span>
+</a>
+
+<!-- ========== MODAL ========== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
